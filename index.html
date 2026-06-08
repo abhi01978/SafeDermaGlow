@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Safe DermaGlow & Wellness Clinic | Dr. Sachin Katyal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ══ RESET & ROOT ══ */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100vw}
+:root{
+  --g1:#0b1f14;--g2:#14301e;--g3:#1e4a2d;
+  --green:#2e7d52;--mint:#5cb882;
+  --gold:#d4a843;--gold-lt:#f0cb6e;
+  --cream:#fdf9f2;--cream2:#f5efe3;
+  --text:#1a2420;--muted:#7a8c82;--white:#fff;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text)}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--green);border-radius:10px}
+
+/* ══ NAVBAR ══ */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:0 5%;height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(253,249,242,.92);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(46,125,82,.12);
+  transition:height .3s,box-shadow .3s;
+}
+.navbar.scrolled{height:58px;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--g3),var(--green));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.logo-text strong{display:block;font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--g1)}
+.logo-text span{font-size:.6rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-links a{font-size:.8rem;font-weight:500;color:var(--text);text-decoration:none;opacity:.72;transition:opacity .2s,color .2s;position:relative;white-space:nowrap}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;background:var(--green);transition:width .25s}
+.nav-links a:hover{opacity:1;color:var(--green)}
+.nav-links a:hover::after{width:100%}
+.nav-book{background:linear-gradient(135deg,var(--g3),var(--green));color:var(--white)!important;padding:.5rem 1.3rem;border-radius:50px;font-size:.76rem!important;font-weight:600!important;opacity:1!important;transition:transform .2s,box-shadow .2s}
+.nav-book:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(46,125,82,.35)}
+.nav-book::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border:none;background:none;z-index:1100;flex-shrink:0}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ══ DRAWER ══ */
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);z-index:900;opacity:0;pointer-events:none;transition:opacity .35s}
+.drawer-overlay.open{opacity:1;pointer-events:all}
+.drawer{position:fixed;top:0;left:-310px;width:280px;height:100%;background:var(--g1);z-index:950;transition:left .35s cubic-bezier(.25,.8,.25,1);overflow-y:auto;padding:2rem 1.3rem}
+.drawer.open{left:0}
+.drawer-logo{display:flex;align-items:center;gap:10px;margin-bottom:2.2rem;padding-bottom:1.3rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.drawer-logo .logo-icon{background:linear-gradient(135deg,var(--green),var(--mint))}
+.drawer-logo .logo-text strong{color:var(--white)}
+.drawer-logo .logo-text span{color:rgba(255,255,255,.5)}
+.drawer-nav{display:flex;flex-direction:column;gap:.4rem}
+.drawer-nav a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.95rem;font-weight:500;padding:.85rem 1rem;border-radius:10px;transition:all .2s;display:flex;align-items:center;gap:.8rem}
+.d-icon{width:32px;height:32px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.drawer-nav a:hover{background:rgba(92,184,130,.15);color:var(--mint)}
+.drawer-div{height:1px;background:rgba(255,255,255,.08);margin:.8rem 0}
+.drawer-book{background:linear-gradient(135deg,var(--green),var(--mint));color:white;padding:.9rem;border-radius:12px;text-align:center;font-weight:700;display:block;text-decoration:none;font-size:.9rem;margin-top:.5rem}
+.drawer-contact{margin-top:1.8rem;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.08)}
+.drawer-contact p{font-size:.7rem;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7rem}
+.drawer-contact a{color:rgba(255,255,255,.65);text-decoration:none;font-size:.82rem;display:block;margin-bottom:.35rem}
+
+/* ══ VIDEO SECTION ══ */
+.video-section{position:relative;width:100%;height:500px;background:#000;overflow:hidden}
+.video-section video{width:100%;height:100%;object-fit:cover;display:block}
+.video-overlay{position:absolute;inset:0;background:rgba(0,0,0,.2);z-index:2;pointer-events:none}
+@media(max-width:768px){.video-section{height:55vw;min-height:220px;max-height:380px}}
+
+/* ══ HERO ══ */
+.hero{
+  min-height:100vh;background:var(--g1);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;
+  padding-top:2px;
+}
+/* Orbs */
+.h-orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.h-orb1{width:min(600px,90vw);height:min(600px,90vw);background:radial-gradient(circle,rgba(46,125,82,.35),transparent 70%);top:-10%;right:-5%}
+.h-orb2{width:min(400px,70vw);height:min(400px,70vw);background:radial-gradient(circle,rgba(212,168,67,.18),transparent 70%);bottom:-5%;left:-5%}
+.h-orb3{width:250px;height:250px;background:radial-gradient(circle,rgba(92,184,130,.12),transparent 70%);top:40%;left:30%}
+
+/* Hero animated lines */
+.hero-lines{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero-lines::before{
+  content:'';position:absolute;
+  top:0;left:50%;width:1px;height:100%;
+  background:linear-gradient(180deg,transparent,rgba(92,184,130,.15) 40%,transparent);
+  animation:lineDrop 4s ease-in-out infinite;
+}
+.hero-lines::after{
+  content:'';position:absolute;
+  top:0;left:25%;width:1px;height:100%;
+  background:linear-gradient(180deg,transparent,rgba(212,168,67,.08) 60%,transparent);
+  animation:lineDrop 5s ease-in-out 1s infinite;
+}
+@keyframes lineDrop{0%,100%{opacity:.3;transform:translateY(-5%)}50%{opacity:1;transform:translateY(5%)}}
+
+.hero-inner{max-width:1200px;margin:0 auto;padding:4rem 5%;display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:center;width:100%}
+
+/* Left */
+.hero-eyebrow{display:flex;align-items:center;gap:.8rem;margin-bottom:1.5rem}
+.hero-eyebrow-line{width:30px;height:1.5px;background:var(--mint)}
+.hero-eyebrow span{font-size:.72rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--mint)}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5.5vw,4.8rem);font-weight:900;color:var(--white);line-height:1.05;letter-spacing:-.02em}
+.hero h1 .hl{display:inline-block;position:relative;color:var(--gold-lt);font-style:italic}
+.hero h1 .hl::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:2px}
+.hero h1 .block{display:block}
+.hero-tagline{margin-top:1.3rem;font-size:.95rem;color:rgba(255,255,255,.58);line-height:1.8;max-width:480px}
+/* Doctor badge */
+.doc-badge{margin-top:2rem;display:inline-flex;align-items:center;gap:1rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:1rem 1.2rem;backdrop-filter:blur(8px)}
+.doc-ava{width:46px;height:46px;background:linear-gradient(135deg,var(--green),var(--mint));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.doc-info strong{display:block;color:var(--white);font-size:.86rem;font-weight:600}
+.doc-info span{color:rgba(255,255,255,.48);font-size:.68rem;line-height:1.5}
+/* Hero CTA */
+.hero-btns{margin-top:2rem;display:flex;gap:.9rem;flex-wrap:wrap}
+.btn-glow{background:linear-gradient(135deg,var(--green),var(--mint));color:white;padding:.9rem 2rem;border-radius:50px;text-decoration:none;font-size:.86rem;font-weight:700;transition:all .25s;display:inline-flex;align-items:center;gap:.5rem;position:relative;overflow:hidden}
+.btn-glow::before{content:'';position:absolute;inset:-2px;border-radius:52px;background:linear-gradient(135deg,var(--mint),var(--green));z-index:-1;opacity:0;transition:opacity .3s}
+.btn-glow:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(92,184,130,.4)}
+.btn-ghost{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.85);padding:.9rem 1.8rem;border-radius:50px;text-decoration:none;font-size:.86rem;transition:all .25s}
+.btn-ghost:hover{background:rgba(255,255,255,.13);transform:translateY(-2px)}
+/* Trust strip */
+.hero-trust{margin-top:2.5rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:.5rem;font-size:.75rem;color:rgba(255,255,255,.5)}
+.trust-item span{color:var(--mint);font-size:.9rem}
+.trust-sep{width:1px;height:16px;background:rgba(255,255,255,.12)}
+
+/* Hero right */
+.hero-right{display:flex;flex-direction:column;gap:1rem}
+.h-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.h-stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:1.3rem 1.2rem;transition:all .3s}
+.h-stat:hover{background:rgba(92,184,130,.1);border-color:rgba(92,184,130,.3);transform:translateY(-3px)}
+.h-stat-n{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold-lt);line-height:1}
+.h-stat-l{font-size:.7rem;color:rgba(255,255,255,.48);margin-top:.3rem}
+.h-cert{background:linear-gradient(135deg,rgba(46,125,82,.28),rgba(92,184,130,.1));border:1px solid rgba(92,184,130,.25);border-radius:16px;padding:1.3rem 1.4rem;display:flex;align-items:center;gap:1rem}
+.h-cert-ico{font-size:2rem;flex-shrink:0}
+.h-cert strong{display:block;color:var(--white);font-size:.85rem}
+.h-cert span{color:rgba(255,255,255,.48);font-size:.7rem;line-height:1.4}
+.h-timing{background:rgba(212,168,67,.1);border:1px solid rgba(212,168,67,.22);border-radius:14px;padding:.9rem 1.3rem;display:flex;align-items:center;gap:.8rem}
+.h-timing-dot{width:7px;height:7px;background:var(--gold);border-radius:50%;flex-shrink:0;animation:blink 2s infinite}
+.h-timing p{font-size:.76rem;color:rgba(255,255,255,.65);line-height:1.5}
+.h-timing p strong{color:var(--gold-lt)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ══ SECTION BASE ══ */
+section.light{background:var(--cream)}
+section.white{background:var(--white)}
+section.dark{background:var(--g1)}
+.sec-wrap{max-width:1200px;margin:0 auto;padding:5.5rem 5%}
+.sec-label{font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:.5rem;margin-bottom:.6rem}
+.sec-label::before{content:'';width:18px;height:1.5px;background:var(--green)}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:700;line-height:1.15}
+.sec-title em{font-style:italic;color:var(--green)}
+.sec-divider{width:38px;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-lt));border-radius:2px;margin:1rem 0 2.5rem}
+.dark .sec-label{color:var(--mint)}.dark .sec-label::before{background:var(--mint)}
+.dark .sec-title{color:var(--white)}.dark .sec-title em{color:var(--gold-lt)}
+
+/* ══ ABOUT ══ */
+.about-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:4rem;align-items:center}
+.about-visual{position:relative}
+.about-card-main{
+  background-image:url(./image/about.jpeg);
+  background-size:cover;background-position:center;
+  border-radius:24px;overflow:hidden;
+  min-height:420px;position:relative;
+  box-shadow:0 12px 40px rgba(0,0,0,.15);
+}
+.about-card-inner{position:absolute;bottom:0;left:0;right:0;padding:1.5rem;background:linear-gradient(to top,rgba(11,31,20,.9) 60%,transparent)}
+.about-card-inner h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--white)}
+.about-card-inner p{font-size:.72rem;color:rgba(255,255,255,.6);line-height:1.5;margin-top:.2rem}
+.about-float-badge{position:absolute;bottom:-1rem;right:-1rem;background:var(--white);border-radius:14px;padding:.85rem 1.1rem;box-shadow:0 10px 36px rgba(0,0,0,.12);border:1px solid rgba(46,125,82,.1)}
+.about-float-badge .num{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:var(--green);line-height:1}
+.about-float-badge .lbl{font-size:.62rem;color:var(--muted);margin-top:.2rem}
+.about-content p{font-size:.88rem;line-height:1.9;color:#4a5550;margin-bottom:.85rem}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1.5rem}
+.af-item{display:flex;align-items:center;gap:.7rem;padding:.7rem .85rem;background:var(--cream2);border-radius:10px;border:1px solid rgba(46,125,82,.08)}
+.af-icon{width:28px;height:28px;background:rgba(46,125,82,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.82rem;flex-shrink:0}
+.af-item span{font-size:.76rem;font-weight:500;color:var(--g2)}
+
+/* ══ SERVICES ══ */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.svc-card{background:var(--white);border-radius:18px;padding:1.8rem;border:1px solid rgba(46,125,82,.08);transition:all .3s;position:relative;overflow:hidden}
+.svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--mint));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.svc-card:hover{transform:translateY(-5px);box-shadow:0 18px 44px rgba(46,125,82,.1);border-color:rgba(46,125,82,.2)}
+.svc-card:hover::after{transform:scaleX(1)}
+.svc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.2rem}
+.svc-icon-wrap{width:48px;height:48px;background:linear-gradient(135deg,rgba(46,125,82,.12),rgba(92,184,130,.06));border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.svc-num{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:rgba(46,125,82,.12)}
+.svc-card h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--g1);margin-bottom:.85rem}
+.svc-items{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.svc-items li{font-size:.78rem;color:#5a6660;display:flex;align-items:center;gap:.55rem;padding-bottom:.45rem;border-bottom:1px dashed rgba(0,0,0,.055)}
+.svc-items li:last-child{border-bottom:none;padding-bottom:0}
+.svc-items li::before{content:'→';color:var(--green);font-size:.72rem;flex-shrink:0}
+
+/* ══ PRICING ══ */
+.pricing-tabs{display:flex;gap:.4rem;margin-bottom:2rem;background:var(--cream2);padding:.35rem;border-radius:12px;width:100%;max-width:500px}
+.p-tab{flex:1;padding:.52rem 1rem;border-radius:9px;font-size:.76rem;font-weight:500;cursor:pointer;transition:all .2s;border:none;background:none;color:var(--muted);white-space:nowrap}
+.p-tab.active{background:var(--white);color:var(--g1);box-shadow:0 2px 10px rgba(0,0,0,.08);font-weight:600}
+.p-content{display:none}
+.p-content.active{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem}
+.p-card{background:var(--white);border-radius:18px;overflow:hidden;border:1px solid rgba(46,125,82,.1);box-shadow:0 4px 18px rgba(0,0,0,.04)}
+.p-card-head{padding:1.2rem 1.4rem;background:linear-gradient(135deg,var(--g2),var(--g3));display:flex;align-items:center;gap:.7rem}
+.p-head-icon{font-size:1.1rem}
+.p-card-head h4{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--white);font-weight:600}
+.p-card-body{padding:.4rem .75rem .9rem}
+.p-row{display:flex;justify-content:space-between;align-items:center;padding:.62rem .5rem;border-bottom:1px solid rgba(0,0,0,.04)}
+.p-row:last-child{border-bottom:none}
+.p-n{font-size:.78rem;color:#4a5550;flex:1;padding-right:.5rem}
+.p-a{font-size:.76rem;font-weight:700;color:var(--green);white-space:nowrap;background:rgba(46,125,82,.07);padding:.2rem .6rem;border-radius:20px}
+.p-note{font-size:.68rem;color:var(--muted);text-align:center;padding:.7rem;background:rgba(212,168,67,.06);margin:.4rem .75rem .75rem;border-radius:8px;border:1px solid rgba(212,168,67,.15)}
+
+/* ══ WHY ══ */
+.why-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.1rem;margin-top:2.5rem}
+.why-item{text-align:center;padding:1.8rem 1rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;transition:all .3s}
+.why-item:hover{background:rgba(92,184,130,.1);border-color:rgba(92,184,130,.3);transform:translateY(-4px)}
+.why-ico{font-size:2rem;margin-bottom:.85rem}
+.why-item h4{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--white);margin-bottom:.4rem}
+.why-item p{font-size:.74rem;color:rgba(255,255,255,.52);line-height:1.6}
+
+/* ══ TESTIMONIALS ══ */
+.testi-section{background:var(--cream2);position:relative;overflow:hidden;padding:5.5rem 5%}
+.testi-section::before{content:'';position:absolute;top:-10%;right:-5%;width:min(400px,80vw);height:min(400px,80vw);background:radial-gradient(circle,rgba(46,125,82,.05),transparent 70%);border-radius:50%;pointer-events:none}
+.testi-inner{max-width:1200px;margin:0 auto}
+.testi-top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem;flex-wrap:wrap;gap:1.2rem}
+.testi-controls{display:flex;gap:.6rem;flex-shrink:0}
+.tctl-btn{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(46,125,82,.22);background:var(--white);color:var(--green);font-size:1rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.tctl-btn:hover{background:var(--green);color:var(--white);border-color:var(--green)}
+.testi-track-wrap{overflow:hidden;width:100%}
+.testi-track{display:flex;gap:1.4rem;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.t-card{flex-shrink:0;width:calc(33.333% - .94rem);background:var(--white);border-radius:20px;padding:1.8rem;border:1px solid rgba(46,125,82,.08);box-shadow:0 6px 24px rgba(0,0,0,.05);transition:.3s}
+.t-card:hover{transform:translateY(-4px);box-shadow:0 14px 38px rgba(46,125,82,.1)}
+.t-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.3rem}
+.t-avatar{width:44px;height:44px;border-radius:50%;color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;flex-shrink:0}
+.t-stars{color:var(--gold);font-size:.82rem;letter-spacing:1px}
+.t-quote{font-size:.85rem;color:#555;line-height:1.75;font-style:italic;margin-bottom:1.3rem;position:relative;padding-left:1.1rem}
+.t-quote::before{content:'"';position:absolute;left:0;top:-.3rem;font-size:1.8rem;color:var(--green);opacity:.2;font-family:'Playfair Display',serif;line-height:1}
+.t-name{font-weight:700;font-size:.85rem;color:var(--g1)}
+.t-role{font-size:.72rem;color:var(--muted);margin-top:.1rem}
+.t-tag{display:inline-block;margin-top:.55rem;padding:.22rem .65rem;background:rgba(46,125,82,.07);color:var(--green);font-size:.63rem;border-radius:20px;font-weight:600}
+.testi-progress{height:2.5px;background:rgba(46,125,82,.1);margin-top:1.8rem;border-radius:5px;overflow:hidden}
+.testi-progress-bar{height:100%;background:linear-gradient(90deg,var(--green),var(--mint));width:0%;transition:width linear}
+.testi-dots{display:flex;justify-content:center;gap:.5rem;margin-top:1.3rem}
+.t-dot{width:7px;height:7px;border-radius:50%;background:rgba(46,125,82,.2);cursor:pointer;transition:all .3s}
+.t-dot.active{width:22px;border-radius:5px;background:var(--green)}
+
+/* ══ GALLERY ══ */
+.gallery-section{background:var(--white);padding:5.5rem 5%}
+.gallery-inner{max-width:1200px;margin:0 auto}
+.gallery-grid{column-count:3;column-gap:18px;margin-top:2rem}
+.gallery-item{display:inline-block;width:100%;margin-bottom:18px;position:relative;overflow:hidden;border-radius:14px;cursor:pointer;break-inside:avoid;box-shadow:0 4px 16px rgba(0,0,0,.07)}
+.gallery-item img{width:100%;height:auto;display:block;transition:transform .4s ease}
+.gallery-item:hover img{transform:scale(1.05)}
+.gallery-overlay{position:absolute;bottom:0;left:0;right:0;padding:14px;background:linear-gradient(to top,rgba(0,0,0,.7),transparent);color:white;opacity:0;transition:.3s;font-size:.82rem;text-align:center}
+.gallery-item:hover .gallery-overlay{opacity:1}
+
+/* ══ CONTACT ══ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+.c-info{background:var(--white);border-radius:22px;overflow:hidden;box-shadow:0 8px 36px rgba(0,0,0,.07);border:1px solid rgba(46,125,82,.08)}
+.c-info-head{background:linear-gradient(135deg,var(--g1),var(--g2));padding:1.6rem 1.8rem}
+.c-info-head h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--white);margin-bottom:.25rem}
+.c-info-head p{font-size:.75rem;color:rgba(255,255,255,.5)}
+.c-info-body{padding:.8rem 1.1rem}
+.c-row{display:flex;gap:.9rem;padding:1rem .7rem;border-bottom:1px solid rgba(0,0,0,.05);align-items:flex-start}
+.c-row:last-child{border-bottom:none}
+.c-ico{width:40px;height:40px;background:linear-gradient(135deg,rgba(46,125,82,.12),rgba(92,184,130,.06));border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.c-data strong{display:block;font-size:.68rem;font-weight:600;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.25rem}
+.c-data span,.c-data a{font-size:.84rem;color:var(--text);text-decoration:none;display:block;line-height:1.6}
+.c-data a:hover{color:var(--green)}
+.c-book{background:linear-gradient(145deg,var(--g1),var(--g3));border-radius:22px;padding:2.5rem 2rem;position:relative;overflow:hidden}
+.c-book::before{content:'';position:absolute;top:-40%;right:-15%;width:min(280px,60vw);height:min(280px,60vw);background:radial-gradient(circle,rgba(92,184,130,.15),transparent 70%);border-radius:50%}
+.c-book h3{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--white);line-height:1.2;margin-bottom:.7rem;position:relative}
+.c-book h3 em{font-style:italic;color:var(--gold-lt)}
+.c-book p{font-size:.85rem;color:rgba(255,255,255,.62);line-height:1.75;margin-bottom:1.8rem;position:relative}
+.c-btns{display:flex;flex-direction:column;gap:.85rem;position:relative}
+.c-btn-w{background:var(--white);color:var(--g1);padding:.95rem 1.3rem;border-radius:13px;text-decoration:none;font-size:.84rem;font-weight:700;display:flex;align-items:center;gap:.75rem;transition:all .2s}
+.c-btn-w:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.c-btn-w .ico{width:32px;height:32px;background:rgba(46,125,82,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.c-btn-w span{flex:1}
+.c-btn-w .arr{font-size:.68rem;color:var(--muted)}
+.c-btn-g{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:var(--white);padding:.95rem 1.3rem;border-radius:13px;text-decoration:none;font-size:.84rem;font-weight:500;display:flex;align-items:center;gap:.75rem;transition:all .2s}
+.c-btn-g:hover{background:rgba(255,255,255,.12)}
+.c-btn-g .ico{width:32px;height:32px;background:rgba(255,255,255,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+
+/* ══ FOOTER ══ */
+.footer-section{background:#0f172a;color:#e2e8f0;padding:4rem 5% 2rem;border-top:4px solid var(--green)}
+.foot-wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1.2fr;gap:36px}
+.foot-brand h3{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:.7rem;color:#fff}
+.foot-dr{font-size:.82rem;color:var(--mint);margin-bottom:.9rem;line-height:1.4;font-weight:600}
+.foot-brand p{font-size:.86rem;color:#94a3b8;line-height:1.6}
+.foot-addr{margin-top:1rem;font-size:.82rem;color:#fff}
+.foot-links h4{font-size:.85rem;margin-bottom:1.3rem;color:#fff;text-transform:uppercase;letter-spacing:1px}
+.foot-links ul{list-style:none}
+.foot-links li{margin-bottom:.75rem;font-size:.86rem}
+.foot-links a{color:#cbd5e1;text-decoration:none;transition:.3s}
+.foot-links a:hover{color:var(--mint)}
+.timing-item{color:#94a3b8;font-size:.8rem;line-height:1.5;margin-bottom:3px}
+.foot-bottom{max-width:1200px;margin:0 auto;border-top:1px solid #1e293b;margin-top:3rem;padding-top:1.8rem;text-align:center;font-size:.76rem;color:#64748b}
+
+/* ══ FLOATING BTN ══ */
+.fab{position:fixed;bottom:1.6rem;right:1.6rem;z-index:800;display:flex;flex-direction:column;align-items:flex-end;gap:.55rem}
+.fab-main{background:linear-gradient(135deg,var(--green),var(--mint));color:white;padding:.85rem 1.4rem;border-radius:50px;text-decoration:none;font-size:.8rem;font-weight:700;box-shadow:0 8px 24px rgba(46,125,82,.45);display:flex;align-items:center;gap:.5rem;animation:fab-float 3s ease-in-out infinite}
+@keyframes fab-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.fab-wa{width:42px;height:42px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(37,211,102,.4);overflow:hidden;flex-shrink:0}
+.fab-wa img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+
+/* ══ ANIMATIONS ══ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.show{opacity:1;transform:translateY(0)}
+.reveal-l{opacity:0;transform:translateX(-28px);transition:opacity .7s,transform .7s}
+.reveal-l.show{opacity:1;transform:translateX(0)}
+.reveal-r{opacity:0;transform:translateX(28px);transition:opacity .7s,transform .7s}
+.reveal-r.show{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:1024px){
+  .services-grid{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:repeat(3,1fr)}
+  .gallery-grid{column-count:2}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero-inner{grid-template-columns:1fr;gap:2rem;padding:3rem 5% 3rem}
+  .hero-right{display:none} /* hide stat cards on mobile, keep text-only */
+  .about-grid{grid-template-columns:1fr;gap:2.5rem}
+  .about-float-badge{right:0;bottom:-.5rem}
+  .about-card-main{min-height:300px}
+  .services-grid{grid-template-columns:1fr}
+  .pricing-tabs{max-width:100%}
+  .p-content.active{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .testi-top{flex-direction:column;align-items:flex-start}
+  .t-card{width:calc(50% - .7rem)}
+  .contact-grid{grid-template-columns:1fr}
+  .sec-wrap{padding:4rem 5%}
+  .testi-section{padding:4rem 5%}
+  .gallery-section{padding:4rem 5%}
+  footer, .footer-section{padding:3rem 5% 2rem}
+  .foot-wrap{grid-template-columns:1fr;gap:2rem;text-align:left}
+  .foot-bottom p{text-align:center}
+  .about-features{grid-template-columns:1fr}
+  .fab-main span{display:none}
+  .fab-main{padding:.85rem}
+}
+@media(max-width:520px){
+  .hero h1{font-size:2.5rem}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .t-card{width:100%}
+  .hero-trust{gap:1rem}
+  .gallery-grid{column-count:1}
+}
+@media(max-width:380px){
+  .why-grid{grid-template-columns:1fr}
+  .navbar{padding:0 4%}
+  .sec-wrap{padding:3.5rem 4%}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="logo">
+    <div class="logo-icon">🌿</div>
+    <div class="logo-text">
+      <strong>Safe DermaGlow</strong>
+      <span>& Wellness Clinic</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:8826684921" class="nav-book">📅 Book Now</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="drawer-overlay" id="overlay"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-logo">
+    <div class="logo-icon">🌿</div>
+    <div class="logo-text">
+      <strong>Safe DermaGlow</strong>
+      <span>& Wellness Clinic</span>
+    </div>
+  </div>
+  <nav class="drawer-nav">
+    <a href="#about" class="dl"><div class="d-icon">👨‍⚕️</div>About Us</a>
+    <a href="#services" class="dl"><div class="d-icon">✨</div>Our Services</a>
+    <a href="#pricing" class="dl"><div class="d-icon">💰</div>Pricing</a>
+    <a href="#testimonials" class="dl"><div class="d-icon">⭐</div>Reviews</a>
+    <a href="#gallery" class="dl"><div class="d-icon">🖼️</div>Gallery</a>
+    <a href="#contact" class="dl"><div class="d-icon">📍</div>Contact</a>
+  </nav>
+  <div class="drawer-div"></div>
+  <a href="tel:8826684921" class="drawer-book dl">📞 Book Appointment</a>
+  <div class="drawer-contact">
+    <p>Call Us</p>
+    <a href="tel:8826684921">+91 88266 84921</a>
+    <a href="tel:8920028495">+91 89200 28495</a>
+    <a href="mailto:sackatdoc@gmail.com">sackatdoc@gmail.com</a>
+  </div>
+</div>
+
+<!-- VIDEO SECTION
+<section class="video-section">
+  <style>
+    .video-section {
+      position: relative;
+      width: 100%;
+      /* Desktop par height default rahegi */
+      height: 500px; 
+      background: #000;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-container {
+      width: 100%;
+      height: 100%;
+    }
+
+    .video-container video {
+      width: 100%;
+      height: 100%;
+      /* 'cover' use karenge taaki video poore box ko bhare, 'contain' se upar-niche black bar aate hain */
+      object-fit: cover; 
+      display: block;
+    }
+
+    .video-overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.2); 
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* 📱 MOBILE FIX: Height ko control karne ke liye */
+    @media (max-width: 768px) {
+      .video-section {
+        /* Mobile par height ko screen ki 40% ya 50% tak limit kar diya */
+        height: 60vh; 
+        min-height: 300px;
+      }
+    }
+  </style>
+
+  <div class="video-container">
+    <video autoplay muted loop playsinline id="myVideo">
+      <source src="https://lh3.googleusercontent.com/ggs/AF1QipO111rgaOAhXY3uGSv9tsaRxzNHTclo_tKBgo_6=m18" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <div class="video-overlay"></div>
+</section> -->
+
+<!-- ══ HERO ══ -->
+<section class="hero" style="padding-top: 80px;">
+  <div class="h-orb h-orb1"></div>
+  <div class="h-orb h-orb2"></div>
+  <div class="h-orb h-orb3"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-inner">
+    <!-- LEFT -->
+    <div>
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span>Advanced Cosmetology · Noida</span>
+      </div>
+      <h1>
+        <span class="block">Enhancing</span>
+        <span class="block"><span class="hl">Beauty.</span></span>
+        <span class="block">Restoring Health.</span>
+      </h1>
+      <p class="hero-tagline">Evidence-based medical expertise with aesthetic precision — safe, effective, and deeply personalized care for your skin and wellness.</p>
+      <div class="doc-badge">
+        <div class="doc-ava">👨‍⚕️</div>
+        <div class="doc-info">
+          <strong>Dr. Sachin Katyal</strong>
+          <span>MBBS · MS · MRCS · MCh<br>American Board Certified Physician & Surgeon</span>
+        </div>
+      </div>
+      <div class="hero-btns">
+        <a href="tel:8826684921" class="btn-glow">📅 Book Appointment →</a>
+        <a href="#services" class="btn-ghost">Explore Services</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><span>✓</span> 23+ Years Exp.</div>
+        <div class="trust-sep"></div>
+        <div class="trust-item"><span>✓</span> US · UK Trained</div>
+        <div class="trust-sep"></div>
+        <div class="trust-item"><span>✓</span> Board Certified</div>
+        <div class="trust-sep"></div>
+        <div class="trust-item"><span>✓</span> Consult from ₹900</div>
+      </div>
+    </div>
+    <!-- RIGHT -->
+    <div class="hero-right">
+      <div class="h-stats">
+        <div class="h-stat reveal d1"><div class="h-stat-n">23+</div><div class="h-stat-l">Years of Experience</div></div>
+        <div class="h-stat reveal d2"><div class="h-stat-n">US·UK</div><div class="h-stat-l">International Training</div></div>
+      </div>
+      <div class="h-cert reveal d3">
+        <div class="h-cert-ico">🏅</div>
+        <div>
+          <strong>American Board Certified</strong>
+          <span>Physician & Surgeon · Professor, Dept. of Surgery</span>
+        </div>
+      </div>
+      <div class="h-stats">
+        <div class="h-stat reveal d4"><div class="h-stat-n">₹900</div><div class="h-stat-l">Online Consult Starts At</div></div>
+        <div class="h-stat reveal d5"><div class="h-stat-n">100%</div><div class="h-stat-l">Safe & Ethical</div></div>
+      </div>
+      <div class="h-timing reveal">
+        <div class="h-timing-dot"></div>
+        <p><strong>Timings:</strong> Weekdays 5:30–11 PM &nbsp;|&nbsp; 2nd & 4th Sat/Sun 9 AM–11 PM</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<!-- ABOUT --> <section class="white" id="about"> <div class="sec-wrap"> <div class="about-grid"> <div class="about-visual reveal-l"> <div class="about-card-main"> <div class="about-card-inner"> <h3>Dr. Sachin Katyal</h3> <p>MBBS · MS · MRCS · MCh · Founder & <br> Chief Physician</p> </div> </div> <div class="about-float-badge"> <div class="num">23+</div> <div class="lbl">Years Expertise</div> </div> </div> <div class="reveal-r">
+   <!-- <div class="sec-label">Our Story</div> <h2 class="sec-title">Beauty & Wellness <em>Go Hand in Hand</em></h2> <div class="sec-divider"></div> -->
+<div class="about-content reveal">
+  <div class="sec-label">Expertise & Precision</div>
+  <h2 class="sec-title">About <em>Dr. Sachin Katyal</em></h2>
+  <div class="sec-divider"></div>
+
+  <p class="about-text">
+    I am a <strong>highly skilled surgeon</strong> with extensive experience in managing both pediatric and adult patients. My training combines a strong foundation in surgery with specialized fellowship expertise in cosmetology and minimally invasive aesthetic procedures. This unique blend allows me to bring together the precision of surgical science with the artistry of aesthetic medicine.
+  </p>
+
+  <p class="about-text">
+    My approach bridges the gap between plastic surgery and dermatology—offering patients the best of both worlds. With a deep understanding of anatomy, tissue handling, and surgical principles, I am able to deliver results that are not only aesthetically refined but also safe, long-lasting, and medically sound.
+  </p>
+
+  <p class="about-text">
+    Every procedure I perform is guided by meticulous technique, evidence-based practice, and a commitment to excellence. I focus on achieving natural-looking outcomes tailored to each individual, ensuring both functional and cosmetic satisfaction.
+  </p>
+
+  <p class="about-text">
+    <strong>My goal is to provide advanced, ethical, and patient-centric care—where safety, precision, and superior results are always the priority.</strong>
+  </p>
+  <div class="about-badges" style="margin-top: 25px;">
+    <span class="badge">Surgical Excellence</span>
+    <span class="badge">Cosmetology Fellow</span>
+    <span class="badge">Patient-Centric Care</span>
+  </div>
+</div>
+<div class="about-features">
+     <div class="af-item"><div class="af-icon">🔬</div><span>Advanced Aesthetics</span></div> <div class="af-item"><div class="af-icon">💊</div><span>Preventive Healthcare</span></div> <div class="af-item"><div class="af-icon">👶</div><span>Pediatric Care</span></div> <div class="af-item"><div class="af-icon">🧬</div><span>Holistic Wellness</span></div> <div class="af-item"><div class="af-icon">🛡️</div><span>Ethical Practices</span></div> <div class="af-item"><div class="af-icon">💸</div><span>Affordable Pricing</span></div> </div> </div> </div> </div> </section>
+
+<!-- SERVICES -->
+<section class="light" id="services">
+  <div class="sec-wrap">
+    <div class="sec-label">What We Offer</div>
+    <h2 class="sec-title">Our <em>Services</em></h2>
+    <div class="sec-divider"></div>
+    <div class="services-grid">
+      <div class="svc-card reveal d1">
+        <div class="svc-top"><div class="svc-icon-wrap">🔬</div><span class="svc-num">01</span></div>
+        <h3>Skin Treatments</h3>
+        <ul class="svc-items">
+          <li>Acne & Acne Scar Management</li><li>Pigmentation & Melasma Treatment</li>
+          <li>Skin Rejuvenation Therapy</li><li>Anti-Aging Treatments</li>
+        </ul>
+      </div>
+      <div class="svc-card reveal d2">
+        <div class="svc-top"><div class="svc-icon-wrap">✨</div><span class="svc-num">02</span></div>
+        <h3>Facial Procedures</h3>
+        <ul class="svc-items">
+          <li>Chemical Peels</li><li>Skin Brightening Therapy</li>
+          <li>Microneedling</li><li>Mesotherapy for Pigmentation</li>
+        </ul>
+      </div>
+      <div class="svc-card reveal d3">
+        <div class="svc-top"><div class="svc-icon-wrap">💉</div><span class="svc-num">03</span></div>
+        <h3>Advanced Aesthetic</h3>
+        <ul class="svc-items">
+          <li>Botox & Dermal Fillers</li><li>Skin Tightening</li>
+          <li>Facial Fat Reduction</li><li>Wart, Mole & Skin Tag Removal</li>
+        </ul>
+      </div>
+      <div class="svc-card reveal d1">
+        <div class="svc-top"><div class="svc-icon-wrap">💇</div><span class="svc-num">04</span></div>
+        <h3>Hair Treatments</h3>
+        <ul class="svc-items">
+          <li>PRP / GFC Therapy</li><li>Hair Fall & Thinning Treatment</li>
+          <li>Scalp Rejuvenation</li><li>Hair Fall Treatment Plans</li>
+        </ul>
+      </div>
+      <div class="svc-card reveal d2">
+        <div class="svc-top"><div class="svc-icon-wrap">🧘</div><span class="svc-num">05</span></div>
+        <h3>General Wellness</h3>
+        <ul class="svc-items">
+          <li>Routine Health Checkups</li><li>Nutritional Counseling</li>
+          <li>Lifestyle Disease Management</li><li>Body Contouring Guidance</li>
+        </ul>
+      </div>
+      <div class="svc-card reveal d3">
+        <div class="svc-top"><div class="svc-icon-wrap">🩺</div><span class="svc-num">06</span></div>
+        <h3>Hormonal & Mental Health</h3>
+        <ul class="svc-items">
+          <li>Thyroid & Metabolic Disorders</li><li>PCOS / PCOD Lifestyle Support</li>
+          <li>Stress Management</li><li>Sleep Hygiene Counseling</li>
+        </ul>
+      </div>
+      <div class="svc-card reveal d1">
+  <div class="svc-top">
+    <div class="svc-icon-wrap">👶</div>
+    <span class="svc-num">07</span>
+  </div>
+  <h3>Pediatric Care</h3>
+  <ul class="svc-items">
+    <li>Pediatric Illness (Surgical & Medical)</li>
+    <li>Personalized Child Treatment Plans</li>
+    <li>Childhood Growth & Nutrition</li>
+    <li>Vaccination & Preventive Care</li>
+  </ul>
+</div>
+
+<div class="svc-card reveal d2">
+  <div class="svc-top">
+    <div class="svc-icon-wrap">🧬</div>
+    <span class="svc-num">08</span>
+  </div>
+  <h3>Holistic Wellness</h3>
+  <ul class="svc-items">
+    <li>Respiratory Tract & Gastro-intestinal Care</li>
+    <li>Neurological & Cardiac Conditions</li>
+    <li>Diabetes & Hypertension Management</li>
+    <li>Ethical & Safe Medical Practices</li>
+  </ul>
+</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="white" id="pricing">
+  <div class="sec-wrap">
+    <div class="sec-label">Transparent Pricing</div>
+    <h2 class="sec-title">Indicative <em>Price List</em></h2>
+    <div class="sec-divider"></div>
+    <div class="pricing-tabs">
+      <button class="p-tab active" data-tab="consult">Consultations</button>
+      <button class="p-tab" data-tab="skin">Skin & Hair</button>
+      <button class="p-tab" data-tab="advanced">Advanced</button>
+    </div>
+    <div class="p-content active" id="tab-consult">
+      <div class="p-card reveal">
+        <div class="p-card-head"><span class="p-head-icon">⚕️</span><h4>In-Clinic</h4></div>
+        <div class="p-card-body">
+          <div class="p-row"><span class="p-n">General Wellness</span><span class="p-a">₹1,000</span></div>
+          <div class="p-row"><span class="p-n">Derma Consultation</span><span class="p-a">₹1,000</span></div>
+          <div class="p-row"><span class="p-n">Pediatric Consultation</span><span class="p-a">₹2,000</span></div>
+        </div>
+      </div>
+      <div class="p-card reveal d2">
+        <div class="p-card-head" style="background:linear-gradient(135deg,#1a3a28,var(--green))"><span class="p-head-icon">💻</span><h4>Online</h4></div>
+        <div class="p-card-body">
+          <div class="p-row"><span class="p-n">General Wellness</span><span class="p-a">₹900</span></div>
+          <div class="p-row"><span class="p-n">Derma Consultation</span><span class="p-a">₹900</span></div>
+          <div class="p-row"><span class="p-n">Pediatric Consultation</span><span class="p-a">₹1,500</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="p-content" id="tab-skin">
+      <div class="p-card reveal">
+        <div class="p-card-head"><span class="p-head-icon">🌸</span><h4>Skin Treatments</h4></div>
+        <div class="p-card-body">
+          <div class="p-row"><span class="p-n">Chemical Peel (per session)</span><span class="p-a">₹1,500–2,000</span></div>
+          <div class="p-row"><span class="p-n">Acne Treatment Package</span><span class="p-a">₹5,000–15,000</span></div>
+          <div class="p-row"><span class="p-n">Pigmentation Package</span><span class="p-a">₹5,000–15,000</span></div>
+        </div>
+      </div>
+      <div class="p-card reveal d2">
+        <div class="p-card-head" style="background:linear-gradient(135deg,#1a3a28,var(--green))"><span class="p-head-icon">💇</span><h4>Hair Treatments</h4></div>
+        <div class="p-card-body">
+          <div class="p-row"><span class="p-n">PRP / GFC Therapy (per session)</span><span class="p-a">₹4,000–8,000</span></div>
+          <div class="p-row"><span class="p-n">PRP Hair Treatment</span><span class="p-a">₹5,000–8,000</span></div>
+          <div class="p-row"><span class="p-n">Hair Fall Treatment Plan</span><span class="p-a">₹3,000–12,000</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="p-content" id="tab-advanced">
+      <div class="p-card reveal">
+        <div class="p-card-head"><span class="p-head-icon">💉</span><h4>Advanced Procedures</h4></div>
+        <div class="p-card-body">
+          <div class="p-row"><span class="p-n">Microneedling (per session)</span><span class="p-a">₹2,500–4,000</span></div>
+          <div class="p-row"><span class="p-n">Mesotherapy (per unit)</span><span class="p-a">₹1,500–2,000</span></div>
+          <div class="p-row"><span class="p-n">Facial Fat Reduction</span><span class="p-a">₹5,000–15,000</span></div>
+          <div class="p-row"><span class="p-n">Botox (per unit)</span><span class="p-a">₹600–900</span></div>
+          <div class="p-row"><span class="p-n">Dermal Fillers (per syringe)</span><span class="p-a">₹20,000–35,000</span></div>
+          <div class="p-row"><span class="p-n">Wart / Mole / Tag Removal</span><span class="p-a">₹2,000</span></div>
+        </div>
+        <p class="p-note">* Prices may vary based on individual assessment & treatment plan</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="dark">
+  <div class="sec-wrap">
+    <div class="sec-label">Why Choose Us</div>
+    <h2 class="sec-title">Care You Can <em>Trust</em></h2>
+    <div class="sec-divider"></div>
+    <div class="why-grid">
+      <div class="why-item reveal d1"><div class="why-ico">🏅</div><h4>Qualified Expertise</h4><p>American Board Certified with 23+ years across USA, UK & Middle East.</p></div>
+      <div class="why-item reveal d2"><div class="why-ico">🎯</div><h4>Personalized Plans</h4><p>Every treatment tailored to your unique skin type, health & goals.</p></div>
+      <div class="why-item reveal d3"><div class="why-ico">⚡</div><h4>Latest Technology</h4><p>State-of-the-art equipment following global medical standards.</p></div>
+      <div class="why-item reveal d4"><div class="why-ico">🛡️</div><h4>Safe & Ethical</h4><p>Strict ethical guidelines with patient safety as top priority.</p></div>
+      <div class="why-item reveal d5"><div class="why-ico">💸</div><h4>Affordable Pricing</h4><p>World-class care at transparent, pocket-friendly pricing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section" id="testimonials">
+  <div class="testi-inner">
+    <div class="testi-top">
+      <div>
+        <div class="sec-label">Patient Stories</div>
+        <h2 class="sec-title">What Our <em>Patients Say</em></h2>
+        <div class="sec-divider"></div>
+      </div>
+      <div class="testi-controls">
+        <button class="tctl-btn" id="tPrev">&#8592;</button>
+        <button class="tctl-btn" id="tNext">&#8594;</button>
+      </div>
+    </div>
+    <div class="testi-track-wrap">
+      <div class="testi-track" id="testiTrack">
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:linear-gradient(135deg,#2e7d52,#5cb882)">P</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Dr. Katyal ka treatment lene ke baad meri skin mein bahut fark aaya. Pigmentation almost gone ho gayi. Bohot caring aur professional doctor hain.</p>
+        <div class="t-name">Priya Sharma</div><div class="t-role">Noida, Sector 62</div>
+        <span class="t-tag">Pigmentation Treatment</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:linear-gradient(135deg,#b45309,#d97706)">R</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">PRP hair treatment se mera hair fall kaafi kam hua hai. Results genuinely aate hain. Highly recommended for hair loss.</p>
+        <div class="t-name">Rahul Verma</div><div class="t-role">Indirapuram, Ghaziabad</div>
+        <span class="t-tag">PRP Hair Treatment</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">S</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Acne scar treatment ke results amazing hain — sirf 3 sessions mein. Dr. Sachin bahut knowledgeable hain with international experience.</p>
+        <div class="t-name">Sneha Agarwal</div><div class="t-role">Vaishali, Ghaziabad</div>
+        <span class="t-tag">Acne Scar Treatment</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:linear-gradient(135deg,#0369a1,#38bdf8)">A</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Online consultation ₹900 mein li aur itni detailed guidance mili jitni expect nahi thi. Thyroid ke liye bahut helpful advice mili.</p>
+        <div class="t-name">Amit Gupta</div><div class="t-role">Greater Noida</div>
+        <span class="t-tag">Online Wellness Consult</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:linear-gradient(135deg,#be185d,#f472b6)">N</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Chemical peel se glowing skin mili sirf 2 sessions mein. Clinic bahut clean hai aur Dr. Katyal ne skin type ke hisaab se customize kiya.</p>
+        <div class="t-name">Neha Joshi</div><div class="t-role">Sector 108, Noida</div>
+        <span class="t-tag">Chemical Peel</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:linear-gradient(135deg,#065f46,#34d399)">V</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Mere bachche ke liye pediatric consultation li — doctor ne patiently sab explain kiya. Fees reasonable hai aur genuine care milti hai.</p>
+        <div class="t-name">Vandana Mishra</div><div class="t-role">Raj Nagar Extension</div>
+        <span class="t-tag">Pediatric Consultation</span>
+    </div>
+
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#2e7d52">P</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">I had a fantastic experience! The treatment's after-glow was fantastic! Dr. Sachin is incredibly kind and encouraging during the process.</p>
+        <div class="t-name">Purva Dhall</div><div class="t-role">Verified Patient</div>
+        <span class="t-tag">Skin Glow Treatment</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#b45309">N</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Dr Sachin was definitely a Blessing for us in an emergency handling the situation avoiding hospitalisation. Very much appreciated.</p>
+        <div class="t-name">Neelam Rattan</div><div class="t-role">Local Guide</div>
+        <span class="t-tag">Emergency Care</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#7c3aed">M</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Consulted for my mother in law. Thoroughly impressed by his patience of listening and genuine concern for well being. Exceptional care.</p>
+        <div class="t-name">Minnie Khanna</div><div class="t-role">Verified Patient</div>
+        <span class="t-tag">Geriatric Care</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#0369a1">P</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Taken 6 sessions of Microneedling and the results have been mind boggling. Younger, fresher and all aglow. Expert in skin science.</p>
+        <div class="t-name">Priya Verma</div><div class="t-role">Verified Patient</div>
+        <span class="t-tag">Microneedling</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#be185d">K</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Consulted regarding my son (15 months old). Dr. Sachin tries his best to treat with utmost care and least amount of medications.</p>
+        <div class="t-name">Kavya Kapoor</div><div class="t-role">Verified Patient</div>
+        <span class="t-tag">Pediatric Care</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#065f46">A</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">His American board certification speaks to his qualifications. Commitment to personalized care is evident. Results were excellent.</p>
+        <div class="t-name">Alka Goyal</div><div class="t-role">Verified Patient</div>
+        <span class="t-tag">Professional Expertise</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#1e40af">R</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Exceptional doctor, incredibly knowledgeable. Always takes time to explain everything. Genuinely cares about his patients.</p>
+        <div class="t-name">Roopehli Batra</div><div class="t-role">Verified Patient</div>
+        <span class="t-tag">Expert Consultation</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#991b1b">S</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Doctor Sachin Katyal is undoubtedly the best! Their knowledge and personalized care went above and beyond my expectations.</p>
+        <div class="t-name">Advocate Supriya Batra</div><div class="t-role">Verified Patient</div>
+        <span class="t-tag">Personalized Care</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#3730a3">P</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Highly knowledgeable and very compassionate. He made sure that I was comfortable every step of the way. Super confident.</p>
+        <div class="t-name">Parul Bareja</div><div class="t-role">Verified Patient</div>
+        <span class="t-tag">Patient Comfort</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#166534">K</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Experienced and sincere doctor. Caring for his patients and goes the extra mile for affordable choices in medicines.</p>
+        <div class="t-name">K.S. Bhatia</div><div class="t-role">Verified Patient</div>
+        <span class="t-tag">Affordable Meds</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#854d0e">A</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Trustworthy & Caring. Dr Sachin is incredibly compassionate. Prioritizes well being with expertise and empathy.</p>
+        <div class="t-name">Ashudeep Batra</div><div class="t-role">Verified Patient</div>
+        <span class="t-tag">Trustworthy</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#5b21b6">D</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Caring and knowledgeable doctor. He has made a real difference to my skin with minimum ointments and clear advice.</p>
+        <div class="t-name">Deepensarna Bhatia</div><div class="t-role">Verified Patient</div>
+        <span class="t-tag">Skincare Expert</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#9d174d">S</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Skin treatments here are very safe. Unlike other centres, this is run by actual surgeons which makes a huge difference.</p>
+        <div class="t-name">Shivani Chopra</div><div class="t-role">Verified Patient</div>
+        <span class="t-tag">Safe Procedures</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#075985">A</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Best for skin problems. Recently took their session and had amazing results. Prompt and professional service.</p>
+        <div class="t-name">Ashiish Batra</div><div class="t-role">Verified Patient</div>
+        <span class="t-tag">Skin Brightening</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#065f46">V</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">After my first session I noticed a significant improvement in radiance and glow. Look forward to my next appointment.</p>
+        <div class="t-name">Vasundhara Goyal</div><div class="t-role">Verified Patient</div>
+        <span class="t-tag">Radiance Therapy</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#3f6212">S</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Had a wonderful experience. Treatment is really effective and skin looks super nourished and young. Must visit!</p>
+        <div class="t-name">Seema Dhall</div><div class="t-role">Verified Patient</div>
+        <span class="t-tag">Anti-Aging</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#1e3a8a">S</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Always great experience with Dr Sachin. Extremely knowledgeable and trustworthy doctor for all my skin concerns.</p>
+        <div class="t-name">Sonia Bareja</div><div class="t-role">Verified Patient</div>
+        <span class="t-tag">Health Clinic</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#4c1d95">A</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Best in Delhi with highly qualified and experienced doctor. You get the best quality care which is rare these days.</p>
+        <div class="t-name">Aneesha B</div><div class="t-role">Verified Patient</div>
+        <span class="t-tag">Highly Qualified</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#831843">E</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Perfect place for best aesthetic procedures. Got my more than 10 years younger skin back! Amazing results.</p>
+        <div class="t-name">Ekta Katyal</div><div class="t-role">Verified Patient</div>
+        <span class="t-tag">Aesthetic Results</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#0c4a6e">A</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">The doctor was very pleasant and professional. Felt very comfortable discussing my health issues with him.</p>
+        <div class="t-name">Anchal Batra</div><div class="t-role">Verified Patient</div>
+        <span class="t-tag">Professionalism</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#064e3b">S</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Treats patients with respect and provides clear guidance on the next steps for recovery and care.</p>
+        <div class="t-name">Siddhant Chawla</div><div class="t-role">Verified Patient</div>
+        <span class="t-tag">Patient Care</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#450a0a">K</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">Doctor is great, treated my acne vulgaris in 10 days! Result came in half the time promised. Post peel skin is very healthy.</p>
+        <div class="t-name">Kanika Khullar</div><div class="t-role">Verified Patient</div>
+        <span class="t-tag">Acne Specialist</span>
+    </div>
+    <div class="t-card">
+        <div class="t-card-top"><div class="t-avatar" style="background:#111827">P</div><div class="t-stars">★★★★★</div></div>
+        <p class="t-quote">One of the most experienced and dedicated doctors I have met. Truly trust him with all our family health matters.</p>
+        <div class="t-name">Parul Kohli</div><div class="t-role">Verified Patient</div>
+        <span class="t-tag">Trusted Doctor</span>
+    </div>
+</div>
+    </div>
+    <div class="testi-progress"><div class="testi-progress-bar" id="testiBar"></div></div>
+    <div class="testi-dots" id="testiDots"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-inner">
+    <div class="sec-label">Our Work</div>
+    <h2 class="sec-title">Clinic <em>Gallery</em></h2>
+    <div class="sec-divider"></div>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80" alt="Cosmetology"><div class="gallery-overlay">Skin Glow Treatment</div></div>
+      <div class="gallery-item"><img src="./image/WhatsApp%20Image%202026-03-30%20at%205.52.19%20PM.jpeg" alt="Hair Treatment"><div class="gallery-overlay">Hair Treatment Results</div></div>
+      <div class="gallery-item"><img src="./image/2.jpeg" alt="Clinic"></div>
+      <div class="gallery-item"><img src="./image/3.jpeg" alt="Clinic"></div>
+      <div class="gallery-item"><img src="./image/4.jpeg" alt="Clinic"></div>
+      <div class="gallery-item"><img src="./image/5.jpeg" alt="Clinic"></div>
+      <div class="gallery-item"><img src="./image/6.jpeg" alt="Clinic"></div>
+      <div class="gallery-item"><img src="./image/7.jpeg" alt="Clinic"></div>
+      <div class="gallery-item"><img src="./image/8.jpeg" alt="Clinic"></div>
+      <div class="gallery-item"><img src="./image/9.jpeg" alt="Clinic"></div>
+      <div class="gallery-item"><img src="./image/10.jpeg" alt="Clinic"></div>
+      <div class="gallery-item"><img src="./image/11.jpeg" alt="Clinic"></div>
+      <div class="gallery-item"><img src="./image/12.jpeg" alt="Clinic"></div>
+      <!-- <div class="gallery-item"><img src="./image/13.jpeg" alt="Clinic"></div> -->
+      <div class="gallery-item"><img src="./image/1.jpeg" alt="Clinic Interior"><div class="gallery-overlay">Clinic Room</div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=800&q=80" alt="PRP Therapy"><div class="gallery-overlay">PRP Therapy</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="light" id="contact">
+  <div class="sec-wrap">
+    <div class="sec-label">Find Us</div>
+    <h2 class="sec-title">Visit <em>Us</em></h2>
+    <div class="sec-divider"></div>
+    <div class="contact-grid">
+      <div class="c-info reveal-l">
+        <div class="c-info-head">
+          <h3>Clinic Information</h3>
+          <p>We're here for you — in-clinic & online</p>
+        </div>
+        <div class="c-info-body">
+          <div class="c-row"><div class="c-ico">📍</div><div class="c-data"><strong>Address</strong><span>1st Floor, Maple 6011</span><span>Parx Laureate, Sector 108, Noida</span></div></div>
+          <div class="c-row"><div class="c-ico">📞</div><div class="c-data"><strong>Phone</strong><a href="tel:8826684921">+91 88266 84921</a><a href="tel:8920028495">+91 89200 28495</a></div></div>
+          <div class="c-row"><div class="c-ico">✉️</div><div class="c-data"><strong>Email</strong><a href="mailto:sackatdoc@gmail.com">sackatdoc@gmail.com</a></div></div>
+          <div class="c-row"><div class="c-ico">🕐</div><div class="c-data"><strong>Timings</strong><span>Mon – Fri: 5:30 PM – 11:00 PM</span><span>2nd & 4th Sat / Sun: 9:00 AM – 11:00 PM</span></div></div>
+        </div>
+      </div>
+      <div class="c-book reveal-r">
+        <h3>Take the First Step<br>Toward <em>Better Skin</em></h3>
+        <p>Whether you have a skin concern, need a checkup, or want to explore aesthetic treatments — we're here to guide you. Book your appointment today.</p>
+        <div class="c-btns">
+          <a href="tel:8826684921" class="c-btn-w"><div class="ico">📞</div><span>Call: +91 88266 84921</span><span class="arr">→</span></a>
+          <a href="tel:8920028495" class="c-btn-w"><div class="ico">📱</div><span>Alt: +91 89200 28495</span><span class="arr">→</span></a>
+          <a href="mailto:sackatdoc@gmail.com" class="c-btn-g"><div class="ico">✉️</div><span>sackatdoc@gmail.com</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-section">
+  <div class="foot-wrap">
+    <div class="foot-brand">
+      <h3>Safe DermaGlow</h3>
+      <div class="foot-dr">Dr. Sachin Katyal<br><span style="font-weight:400;font-size:.72rem;color:#cbd5e1">MBBS, MS, MRCS, MCh · American Board Certified</span></div>
+      <p>Enhancing Beauty. Restoring Health. Promoting Wellness. Combining 23+ years of international expertise with aesthetic precision.</p>
+      <div class="foot-addr">📍 1st Floor, Maple 6011, Parx Laureate, Sector 108, Noida</div>
+    </div>
+    <div class="foot-links">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Aesthetic & Cosmetology</a></li>
+        <li><a href="#services">PRP & GFC Therapy</a></li>
+        <li><a href="#services">General Wellness</a></li>
+        <li><a href="#services">Pediatric Illness</a></li>
+        <li><a href="#services">Hormonal Health</a></li>
+      </ul>
+    </div>
+    <div class="foot-links">
+      <h4>Clinic Info</h4>
+      <ul>
+        <li><a href="tel:8826684921">📞 88266 84921</a></li>
+        <li><a href="tel:8920028495">📞 89200 28495</a></li>
+        <li><a href="mailto:sackatdoc@gmail.com">✉️ sackatdoc@gmail.com</a></li>
+        <li style="margin-top:12px;border-top:1px solid #1e293b;padding-top:10px">
+          <strong style="color:var(--mint);font-size:.75rem;display:block;margin-bottom:5px">HOURS</strong>
+          <div class="timing-item">Weekdays: 5:30 PM – 11:00 PM</div>
+          <div class="timing-item">2nd/4th Sat & Sun: 9 AM – 11 PM</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2026 Safe DermaGlow cum Wellness Clinic. All Rights Reserved.</p>
+    <p style="margin-top:4px;opacity:.7">Professor, Department of Surgery, Pvt. Medical College, Noida</p>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="fab">
+  <a href="https://wa.me/918826684921" class="fab-wa" target="_blank">
+    <img src="https://img.freepik.com/premium-vector/whatsapp-app-round-icon-popular-messenger-social-media-logo_277909-873.jpg?semt=ais_incoming&w=740&q=80" alt="WhatsApp" style="width:42px;height:42px;border-radius:50%">
+  </a>
+  <a href="tel:8826684921" class="fab-main">📞 <span>Book Now</span></a>
+</div>
+
+<script>
+// Navbar scroll
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',scrollY>40));
+
+// Drawer
+const ham=document.getElementById('hamburger'),drawer=document.getElementById('drawer'),overlay=document.getElementById('overlay');
+function openD(){ham.classList.add('active');drawer.classList.add('open');overlay.classList.add('open');document.body.style.overflow='hidden'}
+function closeD(){ham.classList.remove('active');drawer.classList.remove('open');overlay.classList.remove('open');document.body.style.overflow=''}
+ham.addEventListener('click',()=>drawer.classList.contains('open')?closeD():openD());
+overlay.addEventListener('click',closeD);
+document.querySelectorAll('.dl').forEach(a=>a.addEventListener('click',closeD));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const h=a.getAttribute('href');if(h==='#')return;
+  e.preventDefault();document.querySelector(h)?.scrollIntoView({behavior:'smooth'});
+}));
+
+// Pricing tabs
+document.querySelectorAll('.p-tab').forEach(tab=>tab.addEventListener('click',()=>{
+  document.querySelectorAll('.p-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.p-content').forEach(c=>c.classList.remove('active'));
+  tab.classList.add('active');
+  document.getElementById('tab-'+tab.dataset.tab).classList.add('active');
+}));
+
+// Testimonial Slider
+(function(){
+  const track=document.getElementById('testiTrack');
+  const dotsWrap=document.getElementById('testiDots');
+  const bar=document.getElementById('testiBar');
+  const cards=track.querySelectorAll('.t-card');
+  const MS=3800;
+  let pv=getpv(),cur=0,timer,paused=false;
+
+  function getpv(){return window.innerWidth<=520?1:window.innerWidth<=768?2:3}
+
+  function buildDots(){
+    dotsWrap.innerHTML='';
+    for(let i=0;i<=cards.length-pv;i++){
+      const d=document.createElement('span');
+      d.className='t-dot'+(i===cur?' active':'');
+      d.onclick=()=>goTo(i);
+      dotsWrap.appendChild(d);
+    }
+  }
+
+  function goTo(idx){
+    cur=Math.max(0,Math.min(idx,cards.length-pv));
+    const cw=track.parentElement.offsetWidth;
+    const gap=16;
+    const cardW=(cw-(pv-1)*gap)/pv;
+    track.style.transform=`translateX(-${cur*(cardW+gap)}px)`;
+    dotsWrap.querySelectorAll('.t-dot').forEach((d,i)=>d.classList.toggle('active',i===cur));
+    restartBar();
+  }
+
+  function next(){goTo(cur>=cards.length-pv?0:cur+1)}
+  function prev(){goTo(cur<=0?cards.length-pv:cur-1)}
+
+  function restartBar(){
+    bar.style.transition='none';bar.style.width='0%';
+    void bar.offsetWidth;
+    bar.style.transition=`width ${MS}ms linear`;bar.style.width='100%';
+  }
+
+  function startAuto(){clearInterval(timer);timer=setInterval(()=>{if(!paused)next()},MS);restartBar()}
+
+  document.getElementById('tNext').onclick=()=>{next();startAuto()};
+  document.getElementById('tPrev').onclick=()=>{prev();startAuto()};
+  track.addEventListener('mouseenter',()=>paused=true);
+  track.addEventListener('mouseleave',()=>paused=false);
+
+  let tx=0;
+  track.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;paused=true},{passive:true});
+  track.addEventListener('touchend',e=>{
+    const d=tx-e.changedTouches[0].clientX;
+    if(Math.abs(d)>40)d>0?next():prev();
+    paused=false;startAuto();
+  },{passive:true});
+
+  window.addEventListener('resize',()=>{
+    const n=getpv();if(n!==pv){pv=n;buildDots();}goTo(Math.min(cur,cards.length-pv));
+  });
+
+  buildDots();goTo(0);startAuto();
+})();
+
+// Scroll reveal
+const ro=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('show');ro.unobserve(e.target)}
+}),{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>ro.observe(el));
+</script>
+</body>
+</html>

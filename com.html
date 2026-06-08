@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VedaShakti – Pure Ayurvedic Men's Health</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Poppins:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #FF6B00;
+    --gold: #D4A017;
+    --deep: #1A0A00;
+    --cream: #FFF8F0;
+    --green: #2D6A4F;
+    --lightgreen: #52B788;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+    background: var(--deep);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero-bg {
+    background: radial-gradient(ellipse at 60% 0%, #3a1200 0%, #1A0A00 60%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FF6B00' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .mandala-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(212,160,23,0.15);
+    animation: spin-slow linear infinite;
+  }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(255,107,0,0.3); }
+    50% { box-shadow: 0 0 40px rgba(255,107,0,0.7); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes countUp {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .animate-fadeUp { animation: fadeUp 0.7s ease forwards; }
+  .delay-1 { animation-delay: 0.15s; opacity: 0; }
+  .delay-2 { animation-delay: 0.3s; opacity: 0; }
+  .delay-3 { animation-delay: 0.45s; opacity: 0; }
+  .delay-4 { animation-delay: 0.6s; opacity: 0; }
+
+  .btn-cta {
+    background: linear-gradient(135deg, #FF6B00, #D4A017);
+    background-size: 200% 200%;
+    animation: glow-pulse 2s ease-in-out infinite;
+    transition: transform 0.2s, letter-spacing 0.2s;
+  }
+  .btn-cta:hover { transform: scale(1.05); letter-spacing: 0.05em; }
+
+  .product-card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,107,0,0.06));
+    border: 1px solid rgba(212,160,23,0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,107,0,0.08) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .product-card:hover::before { opacity: 1; }
+  .product-card:hover {
+    border-color: rgba(212,160,23,0.6);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(255,107,0,0.15);
+  }
+
+  .badge {
+    background: linear-gradient(135deg, #FF6B00, #D4A017);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 2px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+
+  .gold-text {
+    background: linear-gradient(90deg, #D4A017, #FFD700, #D4A017);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
+  }
+
+  .nav-link {
+    position: relative;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--saffron);
+    transition: width 0.3s;
+  }
+  .nav-link:hover::after { width: 100%; }
+  .nav-link:hover { color: #FF6B00; }
+
+  .divider-om {
+    text-align: center;
+    position: relative;
+    margin: 2rem 0;
+  }
+  .divider-om::before, .divider-om::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 40%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(212,160,23,0.4));
+  }
+  .divider-om::before { left: 0; }
+  .divider-om::after { right: 0; transform: scaleX(-1); }
+
+  .testimonial-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(212,160,23,0.15);
+    border-radius: 16px;
+    transition: border-color 0.3s;
+  }
+  .testimonial-card:hover { border-color: rgba(212,160,23,0.4); }
+
+  .herb-tag {
+    background: rgba(45,106,79,0.3);
+    border: 1px solid rgba(82,183,136,0.3);
+    color: #52B788;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+
+  .sticky-whatsapp {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 999;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .price-tag {
+    font-family: 'Yatra One', cursive;
+  }
+
+  .section-title {
+    font-family: 'Yatra One', cursive;
+    line-height: 1.2;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--deep); }
+  ::-webkit-scrollbar-thumb { background: var(--saffron); border-radius: 3px; }
+
+  /* Mobile nav */
+  #mobile-menu { display: none; }
+  #mobile-menu.open { display: flex; }
+
+  .guarantee-badge {
+    background: conic-gradient(from 0deg, #FF6B00, #D4A017, #FF6B00);
+    border-radius: 50%;
+    padding: 3px;
+  }
+  .guarantee-inner {
+    background: #1A0A00;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+</style>
+</head>
+<body>
+
+<!-- STICKY WHATSAPP -->
+<a href="https://wa.me/919999999999?text=Namaste!%20Mujhe%20VedaShakti%20products%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" class="sticky-whatsapp">
+  <div class="w-14 h-14 rounded-full flex items-center justify-center shadow-2xl" style="background:#25D366; box-shadow: 0 0 20px rgba(37,211,102,0.5)">
+    <svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </div>
+</a>
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50" style="background: rgba(26,10,0,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(212,160,23,0.15);">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="text-2xl">🕉️</span>
+      <div>
+        <div class="section-title text-lg text-white leading-none">VedaShakti</div>
+        <div class="text-xs" style="color:#D4A017; font-size:0.6rem; letter-spacing:0.1em;">PURE AYURVEDIC</div>
+      </div>
+    </div>
+    <div class="hidden md:flex items-center gap-6">
+      <a href="#products" class="nav-link text-gray-300">Products</a>
+      <a href="#benefits" class="nav-link text-gray-300">Benefits</a>
+      <a href="#guarantee" class="nav-link text-gray-300">Guarantee</a>
+      <a href="#reviews" class="nav-link text-gray-300">Reviews</a>
+      <a href="https://wa.me/919999999999" target="_blank" class="btn-cta text-white text-sm font-bold px-4 py-2 rounded-full">Order Now →</a>
+    </div>
+    <button onclick="document.getElementById('mobile-menu').classList.toggle('open')" class="md:hidden text-white p-2">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="flex-col px-4 pb-4 gap-3 md:hidden" style="border-top: 1px solid rgba(212,160,23,0.1)">
+    <a href="#products" class="text-gray-300 py-2 text-sm">Products</a>
+    <a href="#benefits" class="text-gray-300 py-2 text-sm">Benefits</a>
+    <a href="#guarantee" class="text-gray-300 py-2 text-sm">Guarantee</a>
+    <a href="#reviews" class="text-gray-300 py-2 text-sm">Reviews</a>
+    <a href="https://wa.me/919999999999" target="_blank" class="btn-cta text-white text-sm font-bold px-4 py-2 rounded-full text-center">Order Now →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-bg min-h-screen relative flex items-center justify-center overflow-hidden pt-20">
+  <!-- Mandala decorations -->
+  <div class="mandala-ring w-96 h-96 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 absolute" style="animation-duration: 30s;"></div>
+  <div class="mandala-ring w-72 h-72 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 absolute" style="animation-duration: 20s; animation-direction: reverse;"></div>
+  <div class="mandala-ring w-56 h-56 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 absolute" style="animation-duration: 15s;"></div>
+
+  <div class="max-w-5xl mx-auto px-4 text-center relative z-10">
+    <div class="animate-fadeUp inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background: rgba(255,107,0,0.12); border: 1px solid rgba(255,107,0,0.3);">
+      <span class="text-sm">🌿</span>
+      <span class="text-xs font-semibold uppercase tracking-widest" style="color:#FF6B00;">100% Natural • No Side Effects • Fast Results</span>
+    </div>
+
+    <h1 class="animate-fadeUp delay-1 section-title text-5xl md:text-7xl font-bold text-white mb-4">
+      <span class="gold-text">Mardaana Taqat</span><br>
+      <span class="text-white">Ayurveda Se</span>
+    </h1>
+
+    <p class="animate-fadeUp delay-2 text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-3 leading-relaxed">
+      Shuddh Ayurvedic Jadibutiyon se bani <span style="color:#FF6B00; font-weight:600;">Guaranteed Result</span> dene wali<br>Men's Health ki sabse bharosemand products
+    </p>
+    <p class="animate-fadeUp delay-2 text-base text-gray-400 mb-8">
+      ✅ Ashwagandha • ✅ Shatavari • ✅ Kaunch Beej • ✅ Aur Bahut Kuch
+    </p>
+
+    <div class="animate-fadeUp delay-3 flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+      <a href="#products" class="btn-cta text-white font-bold text-lg px-8 py-4 rounded-full shadow-2xl">
+        🛒 Products Dekho – Affordable Price
+      </a>
+      <a href="https://wa.me/919999999999" target="_blank" class="flex items-center gap-2 text-white font-semibold px-6 py-4 rounded-full" style="border: 1px solid rgba(212,160,23,0.4); background: rgba(255,255,255,0.04);">
+        <svg width="20" height="20" fill="#25D366" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Pe Order Karo
+      </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="animate-fadeUp delay-4 grid grid-cols-3 gap-4 max-w-lg mx-auto">
+      <div class="text-center p-3 rounded-xl" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(212,160,23,0.1);">
+        <div class="section-title text-2xl text-white">5000+</div>
+        <div class="text-xs text-gray-400">Happy Customers</div>
+      </div>
+      <div class="text-center p-3 rounded-xl" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(212,160,23,0.1);">
+        <div class="section-title text-2xl text-white">100%</div>
+        <div class="text-xs text-gray-400">Natural</div>
+      </div>
+      <div class="text-center p-3 rounded-xl" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(212,160,23,0.1);">
+        <div class="section-title text-2xl text-white">Guaranteed</div>
+        <div class="text-xs text-gray-400">Results</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+    <svg width="24" height="24" fill="none" stroke="#D4A017" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+  </div>
+</section>
+
+<!-- PROBLEMS WE SOLVE -->
+<section id="benefits" class="py-16 px-4" style="background: linear-gradient(180deg, #1A0A00 0%, #0d0500 100%);">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="badge inline-block mb-3">Kya Problem Hai Aapko?</span>
+      <h2 class="section-title text-4xl md:text-5xl text-white">Ye Sab <span class="gold-text">Theek Kar Denge</span></h2>
+      <p class="text-gray-400 mt-3">Hamari products in sabhi problems ka Ayurvedic solution hai</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="product-card rounded-2xl p-4 text-center cursor-pointer">
+        <div class="text-4xl mb-3">💪</div>
+        <div class="font-semibold text-white text-sm">Kamzori &amp; Thakaan</div>
+        <div class="text-xs text-gray-400 mt-1">Body weak, energy nahi</div>
+      </div>
+      <div class="product-card rounded-2xl p-4 text-center cursor-pointer">
+        <div class="text-4xl mb-3">⏱️</div>
+        <div class="font-semibold text-white text-sm">Timing &amp; Stamina</div>
+        <div class="text-xs text-gray-400 mt-1">Jaldi thakna, low stamina</div>
+      </div>
+      <div class="product-card rounded-2xl p-4 text-center cursor-pointer">
+        <div class="text-4xl mb-3">⚖️</div>
+        <div class="font-semibold text-white text-sm">Weight Gain / Loss</div>
+        <div class="text-xs text-gray-400 mt-1">Patlapan ya mota hona</div>
+      </div>
+      <div class="product-card rounded-2xl p-4 text-center cursor-pointer">
+        <div class="text-4xl mb-3">🩸</div>
+        <div class="font-semibold text-white text-sm">Sugar Control</div>
+        <div class="text-xs text-gray-400 mt-1">High blood sugar problem</div>
+      </div>
+      <div class="product-card rounded-2xl p-4 text-center cursor-pointer">
+        <div class="text-4xl mb-3">💈</div>
+        <div class="font-semibold text-white text-sm">Hair Fall</div>
+        <div class="text-xs text-gray-400 mt-1">Baal jhadna, takla pan</div>
+      </div>
+      <div class="product-card rounded-2xl p-4 text-center cursor-pointer">
+        <div class="text-4xl mb-3">🌟</div>
+        <div class="font-semibold text-white text-sm">Dark Spots</div>
+        <div class="text-xs text-gray-400 mt-1">Daag, dhabbe, rang saafai</div>
+      </div>
+      <div class="product-card rounded-2xl p-4 text-center cursor-pointer">
+        <div class="text-4xl mb-3">🔥</div>
+        <div class="font-semibold text-white text-sm">Testosterone</div>
+        <div class="text-xs text-gray-400 mt-1">Low T, Mardaana kamzori</div>
+      </div>
+      <div class="product-card rounded-2xl p-4 text-center cursor-pointer">
+        <div class="text-4xl mb-3">🧠</div>
+        <div class="font-semibold text-white text-sm">Mental Stress</div>
+        <div class="text-xs text-gray-400 mt-1">Anxiety, neend naa aana</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="py-20 px-4" style="background: #0d0500;">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="badge inline-block mb-3">Hamare Products</span>
+      <h2 class="section-title text-4xl md:text-5xl text-white mb-3">Shuddh <span class="gold-text">Ayurvedic Formulas</span></h2>
+      <p class="text-gray-400">Affordable price mein guaranteed results – seedha nature se aapke paas</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Card 1: Ashwagandha Combo -->
+      <div class="product-card rounded-3xl p-6">
+        <div class="flex justify-between items-start mb-4">
+          <span class="badge">Best Seller 🔥</span>
+          <span class="text-3xl">🌿</span>
+        </div>
+        <h3 class="section-title text-xl text-white mb-2">Tri-Herb Power Combo</h3>
+        <p class="text-gray-400 text-sm mb-4">Ashwagandha + Shatavari + Kaunch Beej – Teen powerful jadibutiyon ka ek zarardast combination</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="herb-tag">Ashwagandha</span>
+          <span class="herb-tag">Shatavari</span>
+          <span class="herb-tag">Kaunch Beej</span>
+        </div>
+        <ul class="text-sm text-gray-300 space-y-1 mb-5">
+          <li>✅ Testosterone naturally badhaye</li>
+          <li>✅ Stamina aur energy boost kare</li>
+          <li>✅ Stress aur anxiety door kare</li>
+          <li>✅ Mardaana taqat increase kare</li>
+          <li>✅ Immunity strong banaye</li>
+        </ul>
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="price-tag text-2xl font-bold" style="color:#FF6B00;">₹499</div>
+            <div class="text-xs text-gray-500 line-through">₹999</div>
+          </div>
+          <a href="https://wa.me/919999999999?text=Mujhe%20Tri-Herb%20Power%20Combo%20chahiye" target="_blank" class="btn-cta text-white text-sm font-bold px-5 py-2 rounded-full">Order Now</a>
+        </div>
+      </div>
+
+      <!-- Card 2: Weight Gain -->
+      <div class="product-card rounded-3xl p-6">
+        <div class="flex justify-between items-start mb-4">
+          <span class="badge" style="background: linear-gradient(135deg, #2D6A4F, #52B788);">Natural Weight Gain</span>
+          <span class="text-3xl">💪</span>
+        </div>
+        <h3 class="section-title text-xl text-white mb-2">Natural Vajan Badhao Powder</h3>
+        <p class="text-gray-400 text-sm mb-4">Patlepan se pareshan? Yeh natural herbal powder safe tarike se wajan badhata hai — koi side effect nahi</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="herb-tag">Shatavari</span>
+          <span class="herb-tag">Vidarikand</span>
+          <span class="herb-tag">Safed Musli</span>
+        </div>
+        <ul class="text-sm text-gray-300 space-y-1 mb-5">
+          <li>✅ Safe aur natural weight gain</li>
+          <li>✅ Muscle mass badhaye</li>
+          <li>✅ Appetite improve kare</li>
+          <li>✅ Body ko nutrients deta hai</li>
+          <li>✅ Koi steroid nahi, 100% herbal</li>
+        </ul>
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="price-tag text-2xl font-bold" style="color:#FF6B00;">₹549</div>
+            <div class="text-xs text-gray-500 line-through">₹1099</div>
+          </div>
+          <a href="https://wa.me/919999999999?text=Mujhe%20Weight%20Gain%20Powder%20chahiye" target="_blank" class="btn-cta text-white text-sm font-bold px-5 py-2 rounded-full">Order Now</a>
+        </div>
+      </div>
+
+      <!-- Card 3: Timing Stamina -->
+      <div class="product-card rounded-3xl p-6" style="border-color: rgba(255,107,0,0.3);">
+        <div class="flex justify-between items-start mb-4">
+          <span class="badge">Top Demand ⚡</span>
+          <span class="text-3xl">⚡</span>
+        </div>
+        <h3 class="section-title text-xl text-white mb-2">Timing &amp; Stamina Booster</h3>
+        <p class="text-gray-400 text-sm mb-4">Mardaana kamzori aur jaldi thakne ki problem ka permanent Ayurvedic ilaj — asardar aur tezi se kaam kare</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="herb-tag">Kaunch Beej</span>
+          <span class="herb-tag">Shilajit</span>
+          <span class="herb-tag">Ashwagandha</span>
+        </div>
+        <ul class="text-sm text-gray-300 space-y-1 mb-5">
+          <li>✅ Timing improve kare</li>
+          <li>✅ Stamina aur performance badhaye</li>
+          <li>✅ Testosterone level increase kare</li>
+          <li>✅ Jaldi thakne ki problem door kare</li>
+          <li>✅ 7-15 din mein result</li>
+        </ul>
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="price-tag text-2xl font-bold" style="color:#FF6B00;">₹599</div>
+            <div class="text-xs text-gray-500 line-through">₹1199</div>
+          </div>
+          <a href="https://wa.me/919999999999?text=Mujhe%20Timing%20Stamina%20Booster%20chahiye" target="_blank" class="btn-cta text-white text-sm font-bold px-5 py-2 rounded-full">Order Now</a>
+        </div>
+      </div>
+
+      <!-- Card 4: Dark Spots -->
+      <div class="product-card rounded-3xl p-6">
+        <div class="flex justify-between items-start mb-4">
+          <span class="badge" style="background: linear-gradient(135deg, #8B5CF6, #EC4899);">Skin Care ✨</span>
+          <span class="text-3xl">🌺</span>
+        </div>
+        <h3 class="section-title text-xl text-white mb-2">Dark Spots Remover</h3>
+        <p class="text-gray-400 text-sm mb-4">Chehre ke daag dhabbe, dark spots aur uneven skin tone ke liye pure herbal Ayurvedic formula</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="herb-tag">Haldi</span>
+          <span class="herb-tag">Chandan</span>
+          <span class="herb-tag">Multani Mitti</span>
+        </div>
+        <ul class="text-sm text-gray-300 space-y-1 mb-5">
+          <li>✅ Dark spots aur daag saaf kare</li>
+          <li>✅ Skin glow aur fairness laaye</li>
+          <li>✅ Natural brightening formula</li>
+          <li>✅ Koi chemical nahi, 100% herbal</li>
+          <li>✅ Sabhi skin types ke liye safe</li>
+        </ul>
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="price-tag text-2xl font-bold" style="color:#FF6B00;">₹399</div>
+            <div class="text-xs text-gray-500 line-through">₹799</div>
+          </div>
+          <a href="https://wa.me/919999999999?text=Mujhe%20Dark%20Spots%20Remover%20chahiye" target="_blank" class="btn-cta text-white text-sm font-bold px-5 py-2 rounded-full">Order Now</a>
+        </div>
+      </div>
+
+      <!-- Card 5: Weight Loss -->
+      <div class="product-card rounded-3xl p-6">
+        <div class="flex justify-between items-start mb-4">
+          <span class="badge" style="background: linear-gradient(135deg, #059669, #10B981);">Slimming 🔥</span>
+          <span class="text-3xl">🏃</span>
+        </div>
+        <h3 class="section-title text-xl text-white mb-2">Vajan Ghatao Formula</h3>
+        <p class="text-gray-400 text-sm mb-4">Bina diet ke tezi se vajan ghataiye — Ayurvedic metabolism booster aur fat burner powder</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="herb-tag">Triphala</span>
+          <span class="herb-tag">Methi</span>
+          <span class="herb-tag">Jeera</span>
+        </div>
+        <ul class="text-sm text-gray-300 space-y-1 mb-5">
+          <li>✅ Metabolism tezi se badhaye</li>
+          <li>✅ Pet ki charbi ghataye</li>
+          <li>✅ Appetite control kare</li>
+          <li>✅ Digestive system improve kare</li>
+          <li>✅ Energy maintain rakhe</li>
+        </ul>
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="price-tag text-2xl font-bold" style="color:#FF6B00;">₹499</div>
+            <div class="text-xs text-gray-500 line-through">₹999</div>
+          </div>
+          <a href="https://wa.me/919999999999?text=Mujhe%20Weight%20Loss%20Formula%20chahiye" target="_blank" class="btn-cta text-white text-sm font-bold px-5 py-2 rounded-full">Order Now</a>
+        </div>
+      </div>
+
+      <!-- Card 6: Hair Fall -->
+      <div class="product-card rounded-3xl p-6">
+        <div class="flex justify-between items-start mb-4">
+          <span class="badge" style="background: linear-gradient(135deg, #92400E, #D97706);">Hair Care 💈</span>
+          <span class="text-3xl">💈</span>
+        </div>
+        <h3 class="section-title text-xl text-white mb-2">Hair Fall Control Powder</h3>
+        <p class="text-gray-400 text-sm mb-4">Tezi se baal jhadna rokiye aur new hair growth promote kariye is powerful Ayurvedic formula se</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="herb-tag">Bhringraj</span>
+          <span class="herb-tag">Amla</span>
+          <span class="herb-tag">Brahmi</span>
+        </div>
+        <ul class="text-sm text-gray-300 space-y-1 mb-5">
+          <li>✅ Baal jhadna 90% tak roke</li>
+          <li>✅ Naye baal ugaaye</li>
+          <li>✅ Baalon ko majboot banaye</li>
+          <li>✅ Scalp nutrition improve kare</li>
+          <li>✅ Natural shine aur thickness laaye</li>
+        </ul>
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="price-tag text-2xl font-bold" style="color:#FF6B00;">₹449</div>
+            <div class="text-xs text-gray-500 line-through">₹899</div>
+          </div>
+          <a href="https://wa.me/919999999999?text=Mujhe%20Hair%20Fall%20Control%20chahiye" target="_blank" class="btn-cta text-white text-sm font-bold px-5 py-2 rounded-full">Order Now</a>
+        </div>
+      </div>
+
+      <!-- Card 7: Testosterone -->
+      <div class="product-card rounded-3xl p-6 md:col-span-2 lg:col-span-1" style="border-color: rgba(212,160,23,0.4); background: linear-gradient(145deg, rgba(212,160,23,0.06), rgba(255,107,0,0.08));">
+        <div class="flex justify-between items-start mb-4">
+          <span class="badge">Testosterone Booster 👑</span>
+          <span class="text-3xl">🔥</span>
+        </div>
+        <h3 class="section-title text-xl text-white mb-2">Testosterone Booster Max</h3>
+        <p class="text-gray-400 text-sm mb-4">Low testosterone aur mardaana kamzori ka sabse khaas ayurvedic ilaj — tezi se kaam kare</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="herb-tag">Shilajit</span>
+          <span class="herb-tag">Ashwagandha</span>
+          <span class="herb-tag">Gokshura</span>
+        </div>
+        <ul class="text-sm text-gray-300 space-y-1 mb-5">
+          <li>✅ Testosterone naturally 3x badhaye</li>
+          <li>✅ Confidence aur energy boost kare</li>
+          <li>✅ Muscle strength improve kare</li>
+          <li>✅ Mood aur focus better kare</li>
+          <li>✅ 100% safe, koi hormone nahi</li>
+        </ul>
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="price-tag text-2xl font-bold" style="color:#FF6B00;">₹699</div>
+            <div class="text-xs text-gray-500 line-through">₹1399</div>
+          </div>
+          <a href="https://wa.me/919999999999?text=Mujhe%20Testosterone%20Booster%20chahiye" target="_blank" class="btn-cta text-white text-sm font-bold px-5 py-2 rounded-full">Order Now</a>
+        </div>
+      </div>
+
+      <!-- Card 8: Sugar -->
+      <div class="product-card rounded-3xl p-6 md:col-span-2" style="background: linear-gradient(145deg, rgba(220,38,38,0.06), rgba(255,107,0,0.05));">
+        <div class="flex justify-between items-start mb-4">
+          <span class="badge" style="background: linear-gradient(135deg, #DC2626, #EF4444);">Sugar Control 🩸 GUARANTEED</span>
+          <span class="text-3xl">🩺</span>
+        </div>
+        <div class="md:flex gap-6">
+          <div class="flex-1">
+            <h3 class="section-title text-xl text-white mb-2">Sugar Niyantrak Ayurvedic Formula</h3>
+            <p class="text-gray-400 text-sm mb-4">Blood sugar control karne ka sabse bharsemand aur proven Ayurvedic formula — hazar saal purani jadi butiyon se bana</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="herb-tag">Karela</span>
+              <span class="herb-tag">Jamun Beej</span>
+              <span class="herb-tag">Methi</span>
+              <span class="herb-tag">Gurmar</span>
+            </div>
+          </div>
+          <div class="flex-1">
+            <ul class="text-sm text-gray-300 space-y-1 mb-5">
+              <li>✅ Blood sugar tezi se control kare</li>
+              <li>✅ Insulin sensitivity improve kare</li>
+              <li>✅ Pancreas function better kare</li>
+              <li>✅ Sweet cravings kam kare</li>
+              <li>✅ Side effect free, lifetime safe</li>
+              <li>✅ 30 din mein result – GUARANTEED</li>
+            </ul>
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="price-tag text-2xl font-bold" style="color:#FF6B00;">₹599</div>
+                <div class="text-xs text-gray-500 line-through">₹1199</div>
+              </div>
+              <a href="https://wa.me/919999999999?text=Mujhe%20Sugar%20Control%20Formula%20chahiye" target="_blank" class="btn-cta text-white text-sm font-bold px-5 py-2 rounded-full">Order Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section id="guarantee" class="py-16 px-4" style="background: linear-gradient(135deg, #0d0500 0%, #1a0800 50%, #0d0500 100%);">
+  <div class="max-w-4xl mx-auto text-center">
+    <div class="inline-block guarantee-badge mb-6 p-1 rounded-full">
+      <div class="guarantee-inner w-32 h-32">
+        <div class="section-title text-3xl text-white">100%</div>
+        <div class="text-xs font-bold uppercase tracking-wider" style="color:#D4A017;">Guarantee</div>
+      </div>
+    </div>
+    <h2 class="section-title text-4xl md:text-5xl text-white mb-4">Hamaari <span class="gold-text">Guarantee</span></h2>
+    <p class="text-gray-300 text-lg max-w-2xl mx-auto mb-10">
+      Agar 30 dinon mein result nahi mila, to <strong style="color:#FF6B00;">poora paisa wapas</strong>. Hum apne products par itna bharosa rakhte hain — kyunki yeh kaam karte hain.
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="text-center p-6 rounded-2xl" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(212,160,23,0.15);">
+        <div class="text-4xl mb-3">🌿</div>
+        <h4 class="font-bold text-white mb-2">100% Natural</h4>
+        <p class="text-gray-400 text-sm">Koi chemical nahi, koi steroid nahi — sirf shuddh Ayurvedic jadibotiyan</p>
+      </div>
+      <div class="text-center p-6 rounded-2xl" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(212,160,23,0.15);">
+        <div class="text-4xl mb-3">🚚</div>
+        <h4 class="font-bold text-white mb-2">Fast Delivery</h4>
+        <p class="text-gray-400 text-sm">Order ke 3-5 din mein ghar tak — poore India mein delivery</p>
+      </div>
+      <div class="text-center p-6 rounded-2xl" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(212,160,23,0.15);">
+        <div class="text-4xl mb-3">🔒</div>
+        <h4 class="font-bold text-white mb-2">Private Packaging</h4>
+        <p class="text-gray-400 text-sm">Plain, private packaging mein aayega — bahar kisi ko pata nahi chalega</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews" class="py-16 px-4" style="background: #0d0500;">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="badge inline-block mb-3">Real Customers 💬</span>
+      <h2 class="section-title text-4xl text-white">Log Kya Keh Rahe <span class="gold-text">Hain?</span></h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="testimonial-card p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold" style="background: linear-gradient(135deg, #FF6B00, #D4A017);">R</div>
+          <div>
+            <div class="font-semibold text-white text-sm">Rahul S., Delhi</div>
+            <div class="flex gap-0.5">⭐⭐⭐⭐⭐</div>
+          </div>
+        </div>
+        <p class="text-gray-400 text-sm leading-relaxed">"Timing Booster 2 hafte mein hi kaam karne laga. Mujhe nahi pata tha ki natural cheez itni fast kaam kar sakti hai. Highly recommend!"</p>
+      </div>
+      <div class="testimonial-card p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold" style="background: linear-gradient(135deg, #2D6A4F, #52B788);">A</div>
+          <div>
+            <div class="font-semibold text-white text-sm">Amit K., Mumbai</div>
+            <div class="flex gap-0.5">⭐⭐⭐⭐⭐</div>
+          </div>
+        </div>
+        <p class="text-gray-400 text-sm leading-relaxed">"Sugar 15 din mein normal aa gayi. Doctor bhi hairan the. Ye sugar formula sachchi mein guarantee wali cheez hai bhai!"</p>
+      </div>
+      <div class="testimonial-card p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold" style="background: linear-gradient(135deg, #7C3AED, #EC4899);">V</div>
+          <div>
+            <div class="font-semibold text-white text-sm">Vikram M., Jaipur</div>
+            <div class="flex gap-0.5">⭐⭐⭐⭐⭐</div>
+          </div>
+        </div>
+        <p class="text-gray-400 text-sm leading-relaxed">"3 kilo baal wajan badhaya weight gain powder se ek mahine mein. Patla tha, ab log puchte hain kya hua tujhe!"</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMBO OFFER -->
+<section class="py-16 px-4" style="background: linear-gradient(135deg, #1a0800, #0d0500);">
+  <div class="max-w-3xl mx-auto text-center">
+    <span class="badge inline-block mb-4 text-base px-6 py-2">🎁 Special Combo Offer</span>
+    <h2 class="section-title text-4xl md:text-5xl text-white mb-4">Koi Bhi <span class="gold-text">3 Products</span> Lo</h2>
+    <p class="text-2xl font-bold mb-2" style="color:#FF6B00;">Flat 30% Extra Discount + Free Delivery</p>
+    <p class="text-gray-400 mb-8">WhatsApp pe message karo aur apna combo choose karo</p>
+    <a href="https://wa.me/919999999999?text=Mujhe%203%20products%20combo%20offer%20ke%20baare%20mein%20jaankari%20chahiye" target="_blank" class="btn-cta text-white font-bold text-xl px-10 py-5 rounded-full inline-block shadow-2xl">
+      💬 WhatsApp Pe Combo Order Karo
+    </a>
+    <p class="text-gray-500 text-sm mt-4">📦 COD Available • 🔒 Secure Payment • 🌿 100% Genuine Products</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-10 px-4 text-center" style="background: #0a0300; border-top: 1px solid rgba(212,160,23,0.1);">
+  <div class="max-w-4xl mx-auto">
+    <div class="flex items-center justify-center gap-2 mb-4">
+      <span class="text-3xl">🕉️</span>
+      <span class="section-title text-2xl text-white">VedaShakti</span>
+    </div>
+    <p class="text-gray-500 text-sm mb-6">Pure Ayurvedic • Natural • Guaranteed Results</p>
+    <div class="divider-om"><span class="text-gray-600 text-xs px-4 relative z-10">🌿 Prakriti Ka Tohfa, Sehat Ki Zaroorat 🌿</span></div>
+    <div class="flex justify-center gap-6 mt-6 flex-wrap">
+      <a href="https://wa.me/919999999999" target="_blank" style="color:#25D366;" class="text-sm hover:underline">📱 WhatsApp</a>
+      <span class="text-gray-600 text-sm">📍 India-wide Delivery</span>
+      <span class="text-gray-600 text-sm">💰 COD Available</span>
+    </div>
+    <p class="text-gray-600 text-xs mt-6">⚠️ Disclaimer: Ye products food supplement hain. Inka use doctor ki salah se karein. Results individual ke anusar alag ho sakte hain.</p>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const el = document.querySelector(a.getAttribute('href'));
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('mobile-menu').classList.remove('open');
+    });
+  });
+
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .testimonial-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
